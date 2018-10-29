@@ -1,7 +1,10 @@
 ## Softmax Regression
-
+### Implementation
+* GradientDescentOptimizer 
+* Other better optimizer can be used (AdamOptimizer)
+### Result
 * Accuracy differs according to the learning rate.
-* According to the table and graph below, the accuracy value is around 0.91.
+* According to the table and graph below, the accuracy value is around **0.91**.
 * If the learning rate is above 1.4, the accuracy value is very low because training is not done successfully.
 
 | Learning Rate  | Accuracy |
@@ -23,3 +26,14 @@
 
 
 ![accuracy according to learning rate in softmax regression](https://user-images.githubusercontent.com/21074396/47654183-a05c9200-dbcd-11e8-9caa-b8a15f7fec3b.png)
+
+
+## Neural Network
+### Implementation
+* 3 layers (784 * 256, 256 * 256, 256 * 10)
+ 
+  input: 784 = 28 * 28 (image size) & output: 10 (one-hot encoding for 0~9)
+![layer structure for mnist nn](https://user-images.githubusercontent.com/21074396/47660989-8924a100-dbdb-11e8-94a2-4a195d447532.png)
+### Result
+* Accuracy about **0.94**
+* Accuracy changes according to # of layers & input, output size of each layer
