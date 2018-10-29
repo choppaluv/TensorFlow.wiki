@@ -30,10 +30,26 @@
 
 ## Neural Network
 ### Implementation
+**1. Default**
 * 3 layers (784 * 256, 256 * 256, 256 * 10)
  
   input: 784 = 28 * 28 (image size) & output: 10 (one-hot encoding for 0~9)
 ![layer structure for mnist nn](https://user-images.githubusercontent.com/21074396/47660989-8924a100-dbdb-11e8-94a2-4a195d447532.png)
+
+**2. Xavier**
+* initialize weights with xavier
+
+**3. Deep NN** (added Deep NN in 2)
+* 5 layers (784 * 512, 512 * 512, 512 * 512, 512 * 512, 512 * 10)
+
+**4. Dropout** (added Dropout in 3)
+* Overfitting problem in Deep NN
+* keep_prob can be changed
+
 ### Result
-* Accuracy about **0.94**
 * Accuracy changes according to # of layers & input, output size of each layer
+* By using Xavier, cost can be dropped dramatically fast
+![mnist_nn](https://user-images.githubusercontent.com/21074396/47664637-d0faf680-dbe2-11e8-9d05-76867a1c05bf.png)
+* Accuracy can be improved by Xavier, Deep NN, Dropout
+![accuracy_mnist_nn](https://user-images.githubusercontent.com/21074396/47665493-93976880-dbe4-11e8-90d6-424a2541177f.png)
+
