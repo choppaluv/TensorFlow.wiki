@@ -1,4 +1,9 @@
 ## Softmax Regression
+
+* Accuracy differs according to the learning rate.
+* According to the table and graph below, the accuracy value is around 0.91.
+* If the learning rate is above 1.4, the accuracy value is very low because training is not done successfully.
+
 | Learning Rate  | Accuracy |
 |----------------|----------|
 | 0.1  | 0.8854  |
@@ -8,7 +13,13 @@
 | 0.5  | 0.9114  |
 | 0.6  | 0.913  |
 | 0.7  | 0.9162  |
-| 0.1  | 0.8854  |
-| 0.1  | 0.8854  |
-| 0.8  |   |
-| 0.9  |   |
+| 0.8  | 0.9147  |
+| 0.9  | 0.9166  |
+| 1.0  | 0.9114  |
+| 1.1  | 0.9177  |
+| 1.2  | 0.9129  |
+| 1.3  | 0.909  |
+| 1.4  | 0.098  |
+
+
+![accuracy according to learning rate in softmax regression](https://user-images.githubusercontent.com/21074396/47654183-a05c9200-dbcd-11e8-9caa-b8a15f7fec3b.png)
