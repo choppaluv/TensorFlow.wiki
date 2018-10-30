@@ -76,6 +76,8 @@
 
 **2. Deep : 0.9929**
 
-**3. Ensemble : 0.9943**
+**3. Ensemble : 0.9943** 
+
+   Each model accuracy: 0.9937, 0.9923
 
 
