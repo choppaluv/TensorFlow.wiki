@@ -51,5 +51,31 @@
 * By using Xavier, cost can be dropped dramatically fast
 ![mnist_nn](https://user-images.githubusercontent.com/21074396/47664637-d0faf680-dbe2-11e8-9d05-76867a1c05bf.png)
 * Accuracy can be improved by Xavier, Deep NN, Dropout
+
+  (Default: 0.94, Xavier: 0.98, Deep: 0.9801, Dropout: 0.9821)
+
 ![accuracy_mnist_nn](https://user-images.githubusercontent.com/21074396/47665493-93976880-dbe4-11e8-90d6-424a2541177f.png)
+
+
+## CNN
+### Implementation
+**1. Default**
+* 2 hidden layers for Convolution and 1 Fully Connected Layer
+![cnn](https://user-images.githubusercontent.com/21074396/47696565-b8262b80-dc4a-11e8-9c5b-3e93e60a6463.jpg)
+
+**2. Deep**
+* 3 hidden layers for Convolution and 2 Fully Connected Layer
+
+
+**3. Ensemble**
+* Ensemble: Use several models to get more accurate result
+* 2 models used in 2 (Deep one)
+
+### Result
+**1. Default : 0.9873**
+
+**2. Deep : 0.9929**
+
+**3. Ensemble : 0.9943**
+
 
