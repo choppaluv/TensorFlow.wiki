@@ -7,7 +7,8 @@
       identity function for output layer
 
       MSE(Mean Squared Error) for loss function
-![mse](https://user-images.githubusercontent.com/21074396/48365508-79827d80-e6ee-11e8-9261-1e1b25ceb669.gif)
+
+       ![mse](https://user-images.githubusercontent.com/21074396/48392465-df9eed00-e74e-11e8-8641-f4d480882245.png)
 
   
    - Classification :
@@ -18,9 +19,9 @@
 
       softmax layer is sometimes omitted for inferencing since softmax function is monotonically increasing function
 
-  ![softmax](https://user-images.githubusercontent.com/21074396/48363003-3ae9c480-e6e8-11e8-9e8d-505fc38c6a32.jpg)
+     ![softmax](https://user-images.githubusercontent.com/21074396/48363003-3ae9c480-e6e8-11e8-9e8d-505fc38c6a32.jpg)
 
-![ce](https://user-images.githubusercontent.com/21074396/48364720-80a88c00-e6ec-11e8-9b6a-0ea88a975595.png)
+     ![cee](https://user-images.githubusercontent.com/21074396/48392624-82f00200-e74f-11e8-8874-36cad95f8ac2.png)
 
 ![nn](https://user-images.githubusercontent.com/21074396/48362150-5b188400-e6e6-11e8-9d90-c9701f97f9ca.png)
 * Training is done in order to minimize the value of loss function
