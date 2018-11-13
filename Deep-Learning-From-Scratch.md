@@ -38,6 +38,9 @@
 ## Back Propagation
 * Shorten time for gradient computation (compared to numerical gradient computation)
 * Based on Chain Rule
+
+  ![chain](https://user-images.githubusercontent.com/21074396/48392888-8cc63500-e750-11e8-858f-479de63fe580.png)
+
 * Move from right to left in computational graph
 * Only focus on local computation
 ## Computational Graph
