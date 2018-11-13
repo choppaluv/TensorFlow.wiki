@@ -56,7 +56,7 @@
 ![Softmax With Loss Back Prop](https://user-images.githubusercontent.com/21074396/48389837-86c95780-e742-11e8-8400-3e81d4a3aeed.jpeg)
 
 
-# Optimizer
+# 3. Optimizer
 * [SGD(Stochastic Gradient Descent)](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/optimizer.py#L4)
 
   ![eq](https://user-images.githubusercontent.com/21074396/48391553-75844900-e74a-11e8-871b-f26c66f27d19.png)
