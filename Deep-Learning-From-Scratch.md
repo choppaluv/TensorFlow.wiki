@@ -82,8 +82,8 @@
 
 <img width="785" alt="fig a-5" src="https://user-images.githubusercontent.com/21074396/48591130-d350a500-e985-11e8-9969-b42c4911ddc7.png">
 
-
-# 3. Optimizer
+# 3. Skills related to Learning
+## Optimizer
 * [SGD(Stochastic Gradient Descent)](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/optimizer.py#L4)
 
   <img width="167" alt="e 6 1" src="https://user-images.githubusercontent.com/21074396/48419282-e2273400-e79a-11e8-9739-e56d43822bd7.png">
@@ -121,6 +121,18 @@
 
 
 ![2dkcqhh](https://user-images.githubusercontent.com/21074396/48391975-774f0c00-e74c-11e8-8e77-3c75fc347cee.gif)
+
+## Initialize weight
+  * select initial weight which can broadly distribute activation values
+
+### Xavier
+   * initial value with normal distribution of standard error 1/root(n) 
+   
+     (n : number of nodes in previous layer)
+   * appropriate with activation function like tanh, sigmoid
+     cf. He initial value for ReLU activation function (standard error 2/root(n))
+
+## Batch Normalization
 
 
 
