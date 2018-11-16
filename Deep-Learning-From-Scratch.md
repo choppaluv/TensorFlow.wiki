@@ -1,4 +1,7 @@
 # 1. Basic Concept
+
+![nn](https://user-images.githubusercontent.com/21074396/48362150-5b188400-e6e6-11e8-9d90-c9701f97f9ca.png)
+
 * 2 types of problem : **Regression, Classification**
 * According to the type of problem output layer differs
 
@@ -8,7 +11,8 @@
 
       MSE(Mean Squared Error) for loss function
 
-       ![mse](https://user-images.githubusercontent.com/21074396/48392465-df9eed00-e74e-11e8-8641-f4d480882245.png)
+      <img width="175" alt="e 4 1" src="https://user-images.githubusercontent.com/21074396/48418705-4a751600-e799-11e8-8cde-df9f1d5adf47.png">
+
 
   
    - Classification :
@@ -19,11 +23,13 @@
 
       softmax layer is sometimes omitted for inferencing since softmax function is monotonically increasing function
 
-     ![softmax](https://user-images.githubusercontent.com/21074396/48363003-3ae9c480-e6e8-11e8-9e8d-505fc38c6a32.jpg)
+      <img width="160" alt="e 3 10" src="https://user-images.githubusercontent.com/21074396/48418316-59a79400-e798-11e8-8db8-e33f88770431.png">
 
-     ![cee](https://user-images.githubusercontent.com/21074396/48392624-82f00200-e74f-11e8-8874-36cad95f8ac2.png)
+      <br>
+      <img width="169" alt="e 4 2" src="https://user-images.githubusercontent.com/21074396/48418845-b6f01500-e799-11e8-9dd4-3f5104cc8411.png">
 
-![nn](https://user-images.githubusercontent.com/21074396/48362150-5b188400-e6e6-11e8-9d90-c9701f97f9ca.png)
+
+
 * Training is done in order to minimize the value of loss function
 
   (Loss function value is the guidance for training since the accuracy doesn't change according to the minor change of weight or bias)
@@ -34,53 +40,76 @@
 * Problem of Numerical Differentiation
     - Rounding Error
     - Not the real gradient value, instead gradient between f(x) and f(x+h)
+
+       <img width="252" alt="e 4 4" src="https://user-images.githubusercontent.com/21074396/48419139-8492e780-e79a-11e8-8257-6c871dec02ef.png">
+
 * Use Analytic Differentiation (y = x^2 --> dy/dx = 2x)
 ## Back Propagation
 * Shorten time for gradient computation (compared to numerical gradient computation)
 * Based on Chain Rule
 
-  ![chain](https://user-images.githubusercontent.com/21074396/48392888-8cc63500-e750-11e8-858f-479de63fe580.png)
+  <img width="125" alt="e 5 2" src="https://user-images.githubusercontent.com/21074396/48419188-a8eec400-e79a-11e8-9ea1-f418f56632db.png">
+
 
 * Move from right to left in computational graph
 * Only focus on local computation
 ## Computational Graph
-![computational graph](https://user-images.githubusercontent.com/21074396/48389403-a3fd2680-e740-11e8-87dc-664d59790641.jpeg)
+
+<img width="608" alt="fig 5-5" src="https://user-images.githubusercontent.com/21074396/48591600-085df700-e988-11e8-8cc1-994cef79604c.png">
+
+
 * [Add Node](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/ch05/layer_naive.py#L23)
-![Add Node Back Prop](https://user-images.githubusercontent.com/21074396/48389509-15d57000-e741-11e8-9ea0-5e78006f97c2.jpeg)
+
+<img width="651" alt="fig 5-9" src="https://user-images.githubusercontent.com/21074396/48591567-d77dc200-e987-11e8-84db-1d875a0efbcf.png">
+
 * [Multiply Node](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/ch05/layer_naive.py#L4)
-![Multiply node Back prop](https://user-images.githubusercontent.com/21074396/48389473-f76f7480-e740-11e8-819a-6cc87b18dfe2.jpeg)
+
+<img width="651" alt="fig 5-12" src="https://user-images.githubusercontent.com/21074396/48591531-abfad780-e987-11e8-85eb-f2dc4fccf2ae.png">
+
 * [ReLU](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/layers.py#L7)
-![ReLU Back Prop](https://user-images.githubusercontent.com/21074396/48389565-5af9a200-e741-11e8-8dd3-e70a35861972.jpeg)
+
+<img width="638" alt="fig 5-18" src="https://user-images.githubusercontent.com/21074396/48591476-70f8a400-e987-11e8-9d1d-a75b85d574af.png">
+
 * [Sigmoid](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/layers.py#L25)
-![Sigmoid Back Prop](https://user-images.githubusercontent.com/21074396/48389613-9a27f300-e741-11e8-9f2c-9e355f50d31b.jpeg)
+
+<img width="669" alt="fig 5-20" src="https://user-images.githubusercontent.com/21074396/48591443-4575b980-e987-11e8-9b60-8fd5046cd544.png">
+
 * [Affine (XW + B)](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/layers.py#L40)
-![Affine Back Prop](https://user-images.githubusercontent.com/21074396/48389637-b461d100-e741-11e8-901b-1fed5ddbaf99.jpeg)
+
+<img width="650" alt="fig 5-27" src="https://user-images.githubusercontent.com/21074396/48591397-0fd0d080-e987-11e8-9968-059cedbb218f.png">
+
 * [Softmax with Loss](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/layers.py#L70)
-![Softmax With Loss Back Prop](https://user-images.githubusercontent.com/21074396/48389837-86c95780-e742-11e8-8400-3e81d4a3aeed.jpeg)
+
+<img width="785" alt="fig a-5" src="https://user-images.githubusercontent.com/21074396/48591130-d350a500-e985-11e8-9969-b42c4911ddc7.png">
 
 
 # 3. Optimizer
 * [SGD(Stochastic Gradient Descent)](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/optimizer.py#L4)
 
-  ![eq](https://user-images.githubusercontent.com/21074396/48391553-75844900-e74a-11e8-871b-f26c66f27d19.png)
-  - Not good for anisotropy function like x^2 + 20y^2
+  <img width="167" alt="e 6 1" src="https://user-images.githubusercontent.com/21074396/48419282-e2273400-e79a-11e8-9739-e56d43822bd7.png">
+
+  - Not good for anisotropy function like 
+
+    <img width="191" alt="e 6 2" src="https://user-images.githubusercontent.com/21074396/48591038-56bdc680-e985-11e8-82bb-5e33f99e9d3e.png">
+
 
 * [Momentum](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/optimizer.py#L16)
 
-  ![momenutm](https://user-images.githubusercontent.com/21074396/48391705-33a7d280-e74b-11e8-902b-987d623e7d09.png)
-
-  ![momenutm2](https://user-images.githubusercontent.com/21074396/48391722-47533900-e74b-11e8-8eda-dc455256c67b.png)
+    <img width="161" alt="e 6 3" src="https://user-images.githubusercontent.com/21074396/48591724-76a2b980-e988-11e8-8865-279b16a8d18e.png">
+    <br>
+    <img width="130" alt="e 6 4" src="https://user-images.githubusercontent.com/21074396/48591754-a05be080-e988-11e8-9b27-1aa52e778810.png">
 
 * [AdaGrad](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/optimizer.py#L59)
+
+    <img width="189" alt="e 6 5" src="https://user-images.githubusercontent.com/21074396/48591805-df8a3180-e988-11e8-9e8b-bc7801c8df50.png">
+    <br>
+    <img width="198" alt="e 6 6" src="https://user-images.githubusercontent.com/21074396/48591849-1a8c6500-e989-11e8-92c9-9b3e11b38a19.png">
+
   - Adaptive Gradient
   - learning rate diminishes as learning goes on
   - each parameters can have optimal learning rate
 
-  ![adagrad](https://user-images.githubusercontent.com/21074396/48391858-060f5900-e74c-11e8-91c5-6b3239fecae9.png)
-
-  ![ada](https://user-images.githubusercontent.com/21074396/48391944-5c7c9780-e74c-11e8-9c18-7219e89f3129.png)
-
-
+  
 * [Adam](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/optimizer.py#L99)
   - Momentum + AdaGrad
 
