@@ -200,3 +200,134 @@
   - no variable to learn
   - \# of channels doesn't change
   - doesn't change much according to the input's change
+
+## Implementation
+ * [im2col](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/util.py#L39)
+   - flatten 3D input img into large matrix for convolution
+   - matrix size is usually bigger than original input cube data size
+
+  <img width="532" alt="fig 7-18" src="https://user-images.githubusercontent.com/21074396/48691378-b6ca9c00-ec15-11e8-89ef-74e02cab43ae.png">
+
+ * [Convolution layer](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/layers.py#L198)
+```python
+class Convolution:
+    def __init__(self, W, b, stride=1, pad=0):
+        self.W = W
+        self.b = b
+        self.stride = stride
+        self.pad = pad
+        
+        # 중간 데이터（backward 시 사용）
+        self.x = None   
+        self.col = None
+        self.col_W = None
+        
+        # 가중치와 편향 매개변수의 기울기
+        self.dW = None
+        self.db = None
+
+    def forward(self, x):
+        FN, C, FH, FW = self.W.shape
+        N, C, H, W = x.shape
+        out_h = 1 + int((H + 2*self.pad - FH) / self.stride)
+        out_w = 1 + int((W + 2*self.pad - FW) / self.stride)
+
+        col = im2col(x, FH, FW, self.stride, self.pad)
+        col_W = self.W.reshape(FN, -1).T
+
+        out = np.dot(col, col_W) + self.b
+        out = out.reshape(N, out_h, out_w, -1).transpose(0, 3, 1, 2)
+
+        self.x = x
+        self.col = col
+        self.col_W = col_W
+
+        return out
+
+    def backward(self, dout):
+        FN, C, FH, FW = self.W.shape
+        dout = dout.transpose(0,2,3,1).reshape(-1, FN)
+
+        self.db = np.sum(dout, axis=0)
+        self.dW = np.dot(self.col.T, dout)
+        self.dW = self.dW.transpose(1, 0).reshape(FN, C, FH, FW)
+
+        dcol = np.dot(dout, self.col_W.T)
+        dx = col2im(dcol, self.x.shape, FH, FW, self.stride, self.pad)
+
+        return dx
+```
+
+<img width="658" alt="fig 7-19" src="https://user-images.githubusercontent.com/21074396/48692923-17100c80-ec1b-11e8-8634-e607127c97cd.png">
+
+ * [Pooling layer](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/common/layers.py#L246)
+
+```python
+class Pooling:
+    def __init__(self, pool_h, pool_w, stride=1, pad=0):
+        self.pool_h = pool_h
+        self.pool_w = pool_w
+        self.stride = stride
+        self.pad = pad
+        
+        self.x = None
+        self.arg_max = None
+
+    def forward(self, x):
+        N, C, H, W = x.shape
+        out_h = int(1 + (H - self.pool_h) / self.stride)
+        out_w = int(1 + (W - self.pool_w) / self.stride)
+
+        col = im2col(x, self.pool_h, self.pool_w, self.stride, self.pad)
+        col = col.reshape(-1, self.pool_h*self.pool_w)
+
+        arg_max = np.argmax(col, axis=1)
+        out = np.max(col, axis=1)
+        out = out.reshape(N, out_h, out_w, C).transpose(0, 3, 1, 2)
+
+        self.x = x
+        self.arg_max = arg_max
+
+        return out
+
+    def backward(self, dout):
+        dout = dout.transpose(0, 2, 3, 1)
+        
+        pool_size = self.pool_h * self.pool_w
+        dmax = np.zeros((dout.size, pool_size))
+        dmax[np.arange(self.arg_max.size), self.arg_max.flatten()] = dout.flatten()
+        dmax = dmax.reshape(dout.shape + (pool_size,)) 
+        
+        dcol = dmax.reshape(dmax.shape[0] * dmax.shape[1] * dmax.shape[2], -1)
+        dx = col2im(dcol, self.x.shape, self.pool_h, self.pool_w, self.stride, self.pad)
+        
+        return dx
+```
+
+<img width="635" alt="fig 7-22" src="https://user-images.githubusercontent.com/21074396/48693272-46734900-ec1c-11e8-92f9-a71e39752265.png">
+
+* [CNN](https://github.com/choppaluv/deep-learning-from-scratch/blob/master/ch07/simple_convnet.py)
+
+```python
+    self.layers = OrderedDict()
+    self.layers['Conv1'] = Convolution(self.params['W1'], self.params['b1'],
+                                       conv_param['stride'], conv_param['pad'])
+    self.layers['Relu1'] = Relu()
+    self.layers['Pool1'] = Pooling(pool_h=2, pool_w=2, stride=2)
+    self.layers['Affine1'] = Affine(self.params['W2'], self.params['b2'])
+    self.layers['Relu2'] = Relu()
+    self.layers['Affine2'] = Affine(self.params['W3'], self.params['b3'])
+
+    self.last_layer = SoftmaxWithLoss()
+```
+
+<img width="646" alt="fig 7-23" src="https://user-images.githubusercontent.com/21074396/48700497-76781780-ec2f-11e8-8587-0a1d59827b86.png">
+
+
+* visualize filter
+
+<img width="654" alt="fig 7-24" src="https://user-images.githubusercontent.com/21074396/48700837-5e54c800-ec30-11e8-996e-94361e2a9853.png">
+
+<img width="623" alt="fig 7-25" src="https://user-images.githubusercontent.com/21074396/48700845-63197c00-ec30-11e8-8b38-28293a4f7a9e.png">
+
+
