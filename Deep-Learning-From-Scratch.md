@@ -165,7 +165,7 @@
      (train data, validation data, test data)
    * find the appropriate range where the optimal hyperparameter exists
 
-# CNN
+# 4. CNN
 ## Background
 * Network with Affine layers(fully-connected layers)
 <img width="659" alt="fig 7-1" src="https://user-images.githubusercontent.com/21074396/48688749-dc05dd00-ec0a-11e8-9253-f836eae0b644.png">
@@ -330,4 +330,51 @@ class Pooling:
 
 <img width="623" alt="fig 7-25" src="https://user-images.githubusercontent.com/21074396/48700845-63197c00-ec30-11e8-8b38-28293a4f7a9e.png">
 
+<img width="647" alt="fig 7-26" src="https://user-images.githubusercontent.com/21074396/48707830-045dfd80-ec44-11e8-932b-c8ca09451f50.png">
+
+# 5. Deep Learning
+* MNIST is a simple problem so the accuracy can be high with small number of layers
+## Extra skills to improve accuracy
+* Ensemble
+* Diminishing learning rate 
+* Data augmentation: use more images by rotating or shifting the original image
+   - useful when the dataset is small
+   - crop: cut out an image
+   - flop: flip left and right(only for image that is symmetric)
+
+## Advantage of deep learning
+* \# of variables in neuron network diminishes
+  - with less # of variables more accurately
+  - one 5 X 5 convolution(25 variables) can be replaced by two 3 X 3 convolution(18 variables)
+  - Each layer's activation function adds nonlinearity
+  - hiearchial structure makes the model to train fast
+
+## Acceleration
+ * **GPU** : appropriate for parallel numerical computation
+  <img width="481" alt="fig 8-15" src="https://user-images.githubusercontent.com/21074396/48711831-915a8400-ec4f-11e8-81d4-b75e9d8f20a5.png">
+
+ * **Distributed Learning**
+  <img width="701" alt="fig 8-16" src="https://user-images.githubusercontent.com/21074396/48711996-0201a080-ec50-11e8-96bb-ab20bf6be28c.png">
+
+ * **Precision**
+
+    memory size or bus bandwidth can be bottleneck for deep learning acceleration
+   - Memory size: save the weight and intermediate result
+   - Bus bandwidth: data flows through GPU(CPU) bus exceeds the limitation
+
+    use **half-precision** instead of single or double precision
+
+## Application
+### Object Detection
+   R-CNN(Regions with Convolutional Neural Network)
+   <img width="619" alt="fig 8-18" src="https://user-images.githubusercontent.com/21074396/48713558-fdd78200-ec53-11e8-936d-b80aaea66801.png">
+### Segmentation
+   training should be done for each pixel
+
+   <img width="637" alt="fig 8-19" src="https://user-images.githubusercontent.com/21074396/48713758-7dfde780-ec54-11e8-8639-835283c6b805.png">
+
+### Image Captioning
+   CNN + RNN
+
+   <img width="619" alt="fig 8-22" src="https://user-images.githubusercontent.com/21074396/48713879-c0272900-ec54-11e8-82fa-3dd985ab8935.png">
 
