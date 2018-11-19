@@ -125,14 +125,78 @@
 ## Initialize weight
   * select initial weight which can broadly distribute activation values
 
+
+
 ### Xavier
    * initial value with normal distribution of standard error 1/root(n) 
    
      (n : number of nodes in previous layer)
    * appropriate with activation function like tanh, sigmoid
+
      cf. He initial value for ReLU activation function (standard error 2/root(n))
 
 ## Batch Normalization
+   * Each layer distribute activation value broadly
+     - improve learning rate
+     - not depends on the initial value
+     - get out of overfitting problem
+   <img width="647" alt="fig 6-16" src="https://user-images.githubusercontent.com/21074396/48687686-cc37ca00-ec05-11e8-8ebe-f1d0bb04136d.png">
 
+   * normalize values with average = 0, stadard_error = 1
 
+  <img width="207" alt="e 6 7" src="https://user-images.githubusercontent.com/21074396/48687821-74e62980-ec06-11e8-9989-acdcd385223a.png">
 
+   * scale and shift to the normalized data
+  <img width="123" alt="e 6 8" src="https://user-images.githubusercontent.com/21074396/48687831-83ccdc00-ec06-11e8-996b-c34bd5e0724e.png">
+
+## Solutions for Overfitting
+   * happens if there are too many variables
+   * small number of training data
+   ### 1. Weight Decay
+   * overfitting caused by big weight value
+   * gives penalty for big weight value
+   * add weight square value to loss function
+   ### 2. Dropout
+   : while training the model, remove neurons in hidden layer randomly
+
+## Find Appropriate Hyperparameter
+   * hyperparameter: # of neurons, batch size, learning rate ...
+   * use another dataset for test hyperparameter --> validation data 
+     (train data, validation data, test data)
+   * find the appropriate range where the optimal hyperparameter exists
+
+# CNN
+## Background
+* Network with Affine layers(fully-connected layers)
+<img width="659" alt="fig 7-1" src="https://user-images.githubusercontent.com/21074396/48688749-dc05dd00-ec0a-11e8-9253-f836eae0b644.png">
+
+* CNN
+<img width="657" alt="fig 7-2" src="https://user-images.githubusercontent.com/21074396/48688753-e1632780-ec0a-11e8-8138-384c4ff3ba6b.png">
+
+* Problem with Affine layer
+  - input data form is not considered
+  - img data has 3-dimensional data with height, width, channel(color) but should be flattend to 1D data for Affine layer((1, 28, 28) --> (784))
+  - CNN - use spatial information of 3D img data
+
+## How CNN works
+* feature map: input/output data of each CNN layer
+* convolution computation with filter window
+* FMA(Fused-Multipy-Add): 
+
+<img width="648" alt="fig 7-5" src="https://user-images.githubusercontent.com/21074396/48689563-7b789f00-ec0e-11e8-840b-1cdc1c4f7d38.png">
+
+* Padding: before doing convolution pad the input data with 0s
+
+<img width="650" alt="fig 7-6" src="https://user-images.githubusercontent.com/21074396/48689647-c85c7580-ec0e-11e8-8ff4-83bd0e027190.png">
+
+* input (H, W), filter (FH, FW), output (OH, OW), padding P, Stride S
+
+<img width="246" alt="e 7 1" src="https://user-images.githubusercontent.com/21074396/48689908-cd6df480-ec0f-11e8-9391-5ae8b034b790.png">
+
+<img width="717" alt="fig 7-13" src="https://user-images.githubusercontent.com/21074396/48689885-b4654380-ec0f-11e8-85b2-35bf581c26b3.png">
+
+* Pooling Layer
+  - reduce the height, width size
+  - no variable to learn
+  - \# of channels doesn't change
+  - doesn't change much according to the input's change
