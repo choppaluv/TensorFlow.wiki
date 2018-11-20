@@ -336,7 +336,6 @@ class Pooling:
 * MNIST is a simple problem so the accuracy can be high with small number of layers
 ## Extra skills to improve accuracy
 * Ensemble
-* Diminishing learning rate 
 * Data augmentation: use more images by rotating or shifting the original image
    - useful when the dataset is small
    - crop: cut out an image
