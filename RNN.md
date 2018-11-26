@@ -40,4 +40,4 @@
     - input gate
     - forget gate
     - output gate
-
+![rnn_lstm](https://imgur.com/jKodJ1u)
