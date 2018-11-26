@@ -40,4 +40,5 @@
     - input gate
     - forget gate
     - output gate
-![rnn_lstm](https://imgur.com/jKodJ1u)
+
+  ![rnn_lstm](https://user-images.githubusercontent.com/21074396/48997570-c0af4a80-f193-11e8-8f0b-ba51456cbce6.png)
