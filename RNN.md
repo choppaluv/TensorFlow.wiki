@@ -13,10 +13,13 @@
 * when it makes decision, consider the current input and also what it has learned from the inputs it received previously
 * RNN has two inputs : present and the recent past
 * apply weight to the current and previous input
+
+   ![rnn_fn](https://user-images.githubusercontent.com/21074396/48992722-c2214880-f17c-11e8-859c-0ec96f08368c.png)
+
 * one-to-one in Feed Forward. one-to-many, many-to-one, many-to-many in RNN
     - one-to-many: image captioning
     - many-to-one: sentence --> sentiment
-    - many-to-many: translation
+    - many-to-many: machine translation, video classification
 
 ![types](https://user-images.githubusercontent.com/21074396/48989739-eece6380-f16e-11e8-97e2-31d956d478a3.png)
      
