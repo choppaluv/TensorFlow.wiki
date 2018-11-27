@@ -130,3 +130,7 @@ Result
 	Prediction str:  ihello
 ```
 
+### Stock Prediction
+* RNN
+![rnn_stock](https://user-images.githubusercontent.com/21074396/49059597-0a0fa080-f24d-11e8-8a32-867bc6cbdb03.png)
+
