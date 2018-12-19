@@ -42,9 +42,24 @@ Keep repeating steps 2 and 3 until the centroid stop moving a lot at each iterat
 ![hiearchical](https://cdn-images-1.medium.com/max/800/1*DSrma_nUW4w9NLSccMAeYQ.png)
 
 ### 3. DBSCAN(Density-Based Spatial Clustering of Applications with Noise)
+* Cluster the points if there are enough many(minPts) points nearby(epsilon) from core point.
+
+
+<img width="325" alt="dbscan1" src="https://user-images.githubusercontent.com/21074396/50206998-8a3ea700-03b0-11e9-884f-6d9b6cf3dc50.png">
+<img width="320" alt="dbscan2" src="https://user-images.githubusercontent.com/21074396/50208163-d0e1d080-03b3-11e9-8a21-b6d817457e30.png">
+<img width="300" alt="dbscan3" src="https://user-images.githubusercontent.com/21074396/50208190-e525cd80-03b3-11e9-8322-92e29404f49c.png">
+
+
+<img width="296" alt="dbscan5" src="https://user-images.githubusercontent.com/21074396/50208661-19e65480-03b5-11e9-9ba5-83222233f06d.png">
+<img width="315" alt="dbscan6" src="https://user-images.githubusercontent.com/21074396/50208716-48642f80-03b5-11e9-9687-f620d9d71495.png">
+<img width="423" alt="dbscan7" src="https://user-images.githubusercontent.com/21074396/50208736-57e37880-03b5-11e9-9dc6-1250d023f59c.png">
+
+
 
 ## Compression (Dimensioality reduction)
 * Reduce computation, storage cost
 
 ### PCA(Principal Component Analysis)
-
+### t-SNE
+t-distributed stochastic neighbor embedding
+### Auto-encoder
