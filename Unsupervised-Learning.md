@@ -56,10 +56,38 @@ Keep repeating steps 2 and 3 until the centroid stop moving a lot at each iterat
 
 
 
-## Compression (Dimensioality reduction)
+## Compression (Dimensionality reduction)
 * Reduce computation, storage cost
+* Reduce # of features
 
-### PCA(Principal Component Analysis)
-### t-SNE
+### 1. PCA(Principal Component Analysis)
+* Convert to new Basis
+* Discard the basis with small variance --> dimension reduction
+<img width="169" alt="pca1" src="https://user-images.githubusercontent.com/21074396/50230077-415a1300-03ef-11e9-8406-90adae682219.png">
+<img width="196" alt="pca2" src="https://user-images.githubusercontent.com/21074396/50230084-4919b780-03ef-11e9-8287-3cb92829bf26.png">
+<img width="204" alt="pca3" src="https://user-images.githubusercontent.com/21074396/50230094-4e770200-03ef-11e9-91d5-788080869179.png">
+
+
+### 2. Matrix Factorization
+### 3. Auto-encoder
+![autoencoder](https://user-images.githubusercontent.com/21074396/50237956-8edf7b80-0401-11e9-96ea-9821e11fbdc5.png)
+* data-specific: meaningfully compress data similar to what they have been trained on
+* more precisely, autoencoder is self-supervised because it generates own labels from the training data
+
+![autoencoder2](https://user-images.githubusercontent.com/21074396/50238304-5db37b00-0402-11e9-9a8e-d7228e120975.png)
+
+```python
+    input_layer = features['inputs']
+    dense1 = tf.layers.dense(inputs=input_layer,units=256,activation=tf.nn.relu)
+    dense2 = tf.layers.dense(inputs=dense1,units=128,activation=tf.nn.relu)
+    dense3 = tf.layers.dense(inputs=dense2,units=16,activation=tf.nn.relu)
+    dense4 = tf.layers.dense(inputs=dense3,units=128,activation=tf.nn.relu)
+    dense5 = tf.layers.dense(inputs=dense4,units=256,activation=tf.nn.relu)
+    output_layer = tf.layers.dense(inputs=dense5,units=784,activation=tf.nn.sigmoid)
+```
+![autoencoder](https://user-images.githubusercontent.com/21074396/50239746-542c1200-0406-11e9-9775-3705071657c4.png)
+
+### 4. t-SNE
 t-distributed stochastic neighbor embedding
-### Auto-encoder
+
+Clustering and Compression of Unsupervised learning are used for preprocessing of data.
