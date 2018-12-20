@@ -69,6 +69,9 @@ Keep repeating steps 2 and 3 until the centroid stop moving a lot at each iterat
 
 
 ### 2. Matrix Factorization
+* Singular Value Decomposition(SVD)
+![svd](https://user-images.githubusercontent.com/21074396/50263850-2de49180-045b-11e9-92ac-6194cc809e86.png)
+
 ### 3. Auto-encoder
 ![autoencoder](https://user-images.githubusercontent.com/21074396/50237956-8edf7b80-0401-11e9-96ea-9821e11fbdc5.png)
 * data-specific: meaningfully compress data similar to what they have been trained on
@@ -89,5 +92,7 @@ Keep repeating steps 2 and 3 until the centroid stop moving a lot at each iterat
 
 ### 4. t-SNE
 t-distributed stochastic neighbor embedding
+<img width="538" alt="tsne" src="https://user-images.githubusercontent.com/21074396/50264406-eca1b100-045d-11e9-9abd-4272ca340522.png">
 
-Clustering and Compression of Unsupervised learning are used for preprocessing of data.
+
+_Clustering and Compression of Unsupervised learning are used for preprocessing of data._
