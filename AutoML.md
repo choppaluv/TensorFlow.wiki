@@ -4,6 +4,7 @@
 
 cf) transfer learning: storing knowledge gained while solving one problem and applying it to a different but related problem.
 
+- AutoML Vision, Natural Language, Translation
 
 ## AutoML Vision
 - custom models for image recognition
