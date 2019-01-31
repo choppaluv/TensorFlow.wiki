@@ -6,7 +6,7 @@ cf) transfer learning: storing knowledge gained while solving one problem and ap
 
 ## AutoML Vision
 - custom models for image recognition
-- increased accuracy based on transfer learning and _neural [architecture search technology](https://arxiv.org/pdf/1611.01578.pdf) (do reinforcement learning to train RNN)_
+- increased accuracy based on transfer learning and _[neural architecture search technology](https://arxiv.org/pdf/1611.01578.pdf) (do reinforcement learning to train RNN)_
 
 ### [Codelab](https://codelabs.developers.google.com/codelabs/cloud-automl-vision-intro/index.html?index=..%2F..index#0)
 - classify cirrus, cumulonimbus, cumulus
